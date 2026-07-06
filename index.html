@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millicent — a life, so far</title>
+<meta name="description" content="Millicent: from Meru, Kenya. Care coordinator, code student, builder of things. Rough days, good times, and a mission worth working for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:ital,wght@0,300..800;1,300..800&family=Space+Mono:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- ==========================================================
+     HOW TO EDIT THIS SITE (a note from past-you)
+     ----------------------------------------------------------
+     1. All text lives in the sections below, each marked with
+        a big banner comment like "CHAPTER ONE: ROOTS".
+     2. Photo captions: search for  class="cap"
+     3. Colours: change the hex codes in  :root { ... }  below.
+     4. To add a photo: put the file in assets/, then copy any
+        <figure class="snap"> ... </figure> block and change
+        the filename + caption.
+     5. To add a chapter: copy a whole <section> block.
+     Keep index.html and the assets/ folder side by side.
+     ========================================================== -->
+
+<style>
+  :root{
+    --paper:#F7F5EE;        /* page background */
+    --paper-deep:#EFEBDD;   /* alternate section background */
+    --ink:#21261D;          /* main text */
+    --leaf:#34663F;         /* primary accent (hedge green) */
+    --leaf-deep:#24492C;    /* dreams section background */
+    --gold:#C9962F;         /* secondary accent */
+    --hibiscus:#C4524E;     /* rare warm highlight */
+    --smoke:#84836F;        /* muted text */
+    --tape:rgba(214,196,142,.55);
+    --shadow:0 14px 34px rgba(33,38,29,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--ink)}
+  img,video{max-width:100%;display:block}
+  a{color:var(--leaf)}
+
+  /* ---------- utilities ---------- */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--leaf);
+  }
+  .chapter-no{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    color:var(--smoke);
+    display:flex;align-items:center;gap:14px;
+  }
+  .chapter-no::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.05}
+  h2{font-size:clamp(2rem,5vw,3.4rem);margin:.5rem 0 1.4rem;letter-spacing:-.01em}
+  h2 em{font-style:italic;font-weight:400;color:var(--leaf)}
+  .hand{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--ink);line-height:1.2}
+  section{padding:96px 0}
+  .lede{font-size:1.15rem;max-width:58ch}
+  .lede + .lede{margin-top:1em}
+  strong{font-weight:800}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .marquee-track{animation:none !important}
+  }
+
+  /* ---------- taped photo (the signature look) ---------- */
+  .snap{
+    background:#fff;
+    padding:12px 12px 46px;
+    box-shadow:var(--shadow);
+    position:relative;
+    transform:rotate(var(--tilt,0deg));
+    transition:transform .45s ease;
+  }
+  .snap:hover{transform:rotate(0deg) scale(1.015)}
+  .snap img,.snap video{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--ar,3/4)}
+  .snap .cap{
+    position:absolute;left:0;right:0;bottom:8px;text-align:center;
+    font-family:'Caveat',cursive;font-size:1.25rem;color:#3c4234;
+  }
+  .snap::before,.snap::after{
+    content:"";position:absolute;width:92px;height:26px;background:var(--tape);
+    top:-12px;
+    box-shadow:0 1px 2px rgba(0,0,0,.08);
+  }
+  .snap::before{left:-26px;transform:rotate(-40deg)}
+  .snap::after{right:-26px;transform:rotate(42deg)}
+
+  /* ---------- hero ---------- */
+  header{padding:110px 0 70px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+  .hero-name{
+    font-size:clamp(3.4rem,10vw,7.2rem);
+    font-weight:700;letter-spacing:-.02em;
+  }
+  .hero-name .dot{color:var(--gold)}
+  .hero-sub{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+    font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--leaf);
+    margin-top:14px;
+  }
+  .hero-copy{margin-top:26px;max-width:46ch}
+  .hero-photo{--tilt:2.4deg;max-width:400px;justify-self:end}
+  .hero-meta{
+    margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--smoke);
+  }
+  .hero-meta span b{display:block;color:var(--ink);font-size:.85rem;margin-top:2px}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+    background:var(--leaf);color:var(--paper);
+    overflow:hidden;white-space:nowrap;padding:12px 0;
+  }
+  .marquee-track{display:inline-block;animation:slide 26s linear infinite}
+  .marquee span{
+    font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.28em;
+    text-transform:uppercase;padding:0 26px;
+  }
+  .marquee .sep{color:var(--gold)}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- roots ---------- */
+  .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .ghost-frame{
+    border:1.5px dashed var(--smoke);
+    aspect-ratio:3/4;max-width:230px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:20px;transform:rotate(-2deg);
+    color:var(--smoke);
+  }
+  .side-stack{display:grid;gap:44px;justify-items:center}
+  .side-stack .snap{max-width:330px}
+
+  /* ---------- hustle timeline ---------- */
+  .hustle{background:var(--paper-deep)}
+  .timeline{margin-top:56px;max-width:820px}
+  .timeline li{
+    list-style:none;display:grid;grid-template-columns:150px 1fr;gap:26px;
+    padding:24px 0;border-top:1px solid rgba(33,38,29,.15);align-items:baseline;
+  }
+  .timeline li:last-child{border-bottom:1px solid rgba(33,38,29,.15)}
+  .timeline .tag{
+    font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  .timeline h3{font-size:1.25rem;margin-bottom:.3rem}
+  .timeline p{color:#4a4f42;max-width:56ch}
+  .timeline .now .tag{color:var(--hibiscus)}
+  .timeline a{font-weight:700}
+
+  /* ---------- the grind ---------- */
+  .grind-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:44px 34px;margin-top:56px;
+  }
+  .grind-grid .snap:nth-child(1){--tilt:-2deg}
+  .grind-grid .snap:nth-child(2){--tilt:1.6deg;margin-top:34px}
+  .grind-grid .snap:nth-child(3){--tilt:-1.2deg}
+  .split-note{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:64px;
+  }
+  .note-card{
+    border-left:3px solid var(--gold);padding:6px 0 6px 22px;
+  }
+  .note-card h3{font-size:1.35rem;margin-bottom:.5rem}
+  .note-card .eyebrow{color:var(--gold)}
+
+  /* ---------- rough & real ---------- */
+  .rough{background:var(--ink);color:var(--paper);padding:110px 0}
+  .rough .eyebrow{color:var(--gold)}
+  .rough h2{color:var(--paper)}
+  .rough h2 em{color:var(--gold)}
+  .rough-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+  .rough .snap{--tilt:-2.2deg;background:#fdfcf7}
+  .rough .lede{color:#D9D6C6}
+  .rough .hand{color:var(--gold);font-size:1.6rem;margin-top:26px;display:block}
+
+  /* ---------- good times ---------- */
+  .times-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 44px;margin-top:56px;
+  }
+  .times-grid .snap{--ar:9/14}
+  .times-grid .snap:nth-child(odd){--tilt:-1.8deg}
+  .times-grid .snap:nth-child(even){--tilt:1.8deg;margin-top:30px}
+  .times-grid video{background:#000}
+
+  /* ---------- mission ---------- */
+  .mission{background:var(--leaf-deep);color:var(--paper);padding:110px 0}
+  .mission .eyebrow{color:var(--gold)}
+  .mission h2{color:var(--paper)}
+  .mission h2 em{color:var(--gold)}
+  .mission .lede{color:#CFD8C6}
+  .dream-list{list-style:none;margin-top:48px;max-width:760px}
+  .dream-list li{
+    display:grid;grid-template-columns:64px 1fr;gap:22px;
+    padding:26px 0;border-top:1px solid rgba(247,245,238,.22);
+    align-items:baseline;
+  }
+  .dream-list li:last-child{border-bottom:1px solid rgba(247,245,238,.22)}
+  .dream-list .n{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.9rem;color:var(--gold);
+  }
+  .dream-list h3{font-size:1.3rem;margin-bottom:.35rem;color:var(--paper)}
+  .dream-list p{color:#CFD8C6;max-width:52ch}
+
+  /* ---------- footer ---------- */
+  footer{padding:80px 0 60px;text-align:center}
+  footer .hand{font-size:1.7rem;color:var(--leaf)}
+  footer .sig{
+    font-family:'Fraunces',serif;font-style:italic;font-size:2.2rem;margin-top:14px;
+  }
+  footer small{
+    display:block;margin-top:30px;font-family:'Space Mono',monospace;
+    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    section{padding:70px 0}
+    .hero-grid,.two-col,.rough-grid{grid-template-columns:1fr;gap:44px}
+    .hero-photo{justify-self:center}
+    .grind-grid{grid-template-columns:1fr 1fr}
+    .grind-grid .snap:nth-child(3){grid-column:span 2;max-width:60%;margin:0 auto}
+    .split-note{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .grind-grid{grid-template-columns:1fr}
+    .grind-grid .snap{margin-top:0 !important;max-width:100% !important;grid-column:auto !important}
+    .times-grid{grid-template-columns:1fr}
+    .times-grid .snap{margin-top:0 !important}
+    .timeline li{grid-template-columns:1fr;gap:6px}
+    .dream-list li{grid-template-columns:44px 1fr;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================
+     HERO — name, tagline, opening lines
+     ========================================================== -->
+<header>
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <p class="eyebrow">A small biography · Meru-born, world-bound</p>
+      <h1 class="hero-name">Millicent<span class="dot">.</span></h1>
+      <p class="hero-sub">rough days, good times, and everything I'm still becoming</p>
+      <p class="hero-copy lede">
+        Early twenties, learning adulthood solo, hundreds of miles from home.
+        Care coordinator by day, computer science student by night, builder of
+        things in between. This page is my story — not the polished version,
+        the whole version.
+      </p>
+      <div class="hero-meta">
+        <span>From<b>Meru, Kenya</b></span>
+        <span>Currently<b>Coordinating care · studying code</b></span>
+        <span>Powered by<b>Faith &amp; stubbornness</b></span>
+      </div>
+    </div>
+    <figure class="snap hero-photo rv">
+      <img src="assets/p8.jpeg" alt="Millicent in a white suit, laughing in a green garden">
+      <figcaption class="cap">this is the energy, always ✨</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ==========================================================
+     VALUES MARQUEE — the scrolling ribbon
+     ========================================================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Hard work</span><span class="sep">✦</span>
+    <span>Determination</span><span class="sep">✦</span>
+    <span>Kindness</span><span class="sep">✦</span>
+    <span>Faith</span><span class="sep">✦</span>
+    <span>Hard work</span><span class="sep">✦</span>
+    <span>Determination</span><span class="sep">✦</span>
+    <span>Kindness</span><span class="sep">✦</span>
+    <span>Faith</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ==========================================================
+     CHAPTER ONE: ROOTS — where I come from
+     ========================================================== -->
+<section id="roots">
+  <div class="wrap">
+    <p class="chapter-no rv">Chapter One</p>
+    <div class="two-col">
+      <div class="rv">
+        <h2>The <em>roots</em></h2>
+        <p class="lede">
+          I was born and raised in Meru, on the green side of Kenya, by a mother
+          who carried more than her share and never made it look heavy. Family,
+          for me, has never been a simple word — it's a wide, complicated map of
+          siblings near and far, some I grew up beside and some I mostly know
+          from a distance. I learned early that love isn't about how a family is
+          shaped. It's about who shows up.
+        </p>
+        <p class="lede">
+          From primary school through secondary, I lived in boarding schools.
+          That means most of my childhood happened in dormitories and classrooms —
+          metal boxes, morning bells, and visiting days that never came often
+          enough. It was lonely sometimes. It was also a masterclass:
+          <strong>I learned to stand on my own before I fully understood what
+          standing meant.</strong> I passed well. Not because it was easy — because
+          quitting was never on the menu.
+        </p>
+        <figure class="ghost-frame rv" style="margin-top:44px">
+          <span class="hand">childhood photos:<br>archived in memory only 😅<br><small style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em">NO PICTURES SURVIVE. THE STORIES DO.</small></span>
+        </figure>
+      </div>
+      <div class="side-stack">
+        <figure class="snap rv" style="--tilt:2deg">
+          <img src="assets/p9.jpeg" alt="Millicent in a white blazer and sunglasses, out in town">
+          <figcaption class="cap">the girl Meru made</figcaption>
+        </figure>
+        <figure class="snap rv" style="--tilt:-2.4deg">
+          <img src="assets/p6.jpeg" alt="Millicent in a white dress with a backpack, heading out">
+          <figcaption class="cap">Sunday best, teddy bag included</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CHAPTER TWO: THE HUSTLE — every job that built me
+     ========================================================== -->
+<section class="hustle" id="hustle">
+  <div class="wrap">
+    <p class="chapter-no rv">Chapter Two</p>
+    <h2 class="rv">The <em>hustle</em></h2>
+    <p class="lede rv">
+      Nobody handed me a ladder, so I built one — a rung at a time, out of
+      whatever work was in front of me. Every job on this list taught me
+      something I still use.
+    </p>
+    <ul class="timeline">
+      <li class="rv">
+        <span class="tag">Rung 01</span>
+        <div>
+          <h3>Street vendor</h3>
+          <p>My first classroom in business: count your stock, respect your customer,
+          and never be too proud to sell.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="tag">Rung 02</span>
+        <div>
+          <h3>Paper factory</h3>
+          <p>Long shifts, loud machines, sore feet. I learned what hard labour
+          actually costs — and promised myself I'd earn with my mind too, not
+          instead, but as well.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="tag">Rung 03</span>
+        <div>
+          <h3>Waitress</h3>
+          <p>Service taught me to read people, stay gracious under pressure, and
+          carry four plates and a smile at the same time. Skills for life, honestly.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="tag">Rung 04</span>
+        <div>
+          <h3>Web developer (self-made)</h3>
+          <p>Thanks to my computer science course, I built a real website that is
+          live on the internet right now:
+          <a href="https://cskholidayhomes.com" target="_blank" rel="noopener">cskholidayhomes.com</a>.
+          The first time something I coded existed in the world, I understood
+          what I want to do with my life.</p>
+        </div>
+      </li>
+      <li class="rv now">
+        <span class="tag">Now</span>
+        <div>
+          <h3>Assistant care coordinator</h3>
+          <p>I work remotely for a UK domiciliary care company — care plans,
+          audits, the careful documentation that keeps vulnerable people safe in
+          their own homes. It's detailed, human work, and it's quietly training
+          me for my biggest dream (keep scrolling).</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CHAPTER THREE: THE GRIND — the double life today
+     ========================================================== -->
+<section id="grind">
+  <div class="wrap">
+    <p class="chapter-no rv">Chapter Three</p>
+    <h2 class="rv">The <em>grind</em></h2>
+    <p class="lede rv">
+      Today I live a double life and I love it. By day, care coordination —
+      real people, real stakes, zero room for sloppy work. By night, my
+      Diploma in Computer Science: Python, C++, SQL, networks. Two worlds,
+      one laptop, and a girl in her early twenties figuring out rent, work,
+      school and life all at once, far from anyone who could do it for her.
+    </p>
+    <div class="grind-grid">
+      <figure class="snap rv">
+        <img src="assets/p5.jpeg" alt="Millicent taking handwritten notes beside her laptop">
+        <figcaption class="cap">notes first, always</figcaption>
+      </figure>
+      <figure class="snap rv">
+        <img src="assets/p3.jpeg" alt="Millicent at her desk, smiling over her shoulder">
+        <figcaption class="cap">caught mid-shift, still smiling</figcaption>
+      </figure>
+      <figure class="snap rv">
+        <img src="assets/p1.jpeg" alt="Millicent in a red jacket at her work desk">
+        <figcaption class="cap">remote work, real focus</figcaption>
+      </figure>
+    </div>
+    <div class="split-note">
+      <div class="note-card rv">
+        <p class="eyebrow">Day shift</p>
+        <h3>Care coordination</h3>
+        <p>Writing care plans people can actually rely on. Auditing medication
+        records. Getting the details right — because in care work, the details
+        <em>are</em> the work.</p>
+      </div>
+      <div class="note-card rv">
+        <p class="eyebrow">Night shift</p>
+        <h3>Computer science</h3>
+        <p>Diploma nearly in hand. I don't copy code I don't understand —
+        I ask <em>why</em> until it clicks. Then I build something with it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CHAPTER FOUR: ROUGH & REAL — the motivation
+     ========================================================== -->
+<section class="rough" id="rough">
+  <div class="wrap rough-grid">
+    <figure class="snap rv">
+      <img src="assets/p2.jpeg" alt="Millicent cooking over an open firewood stove">
+      <figcaption class="cap">three stones, one pot, home</figcaption>
+    </figure>
+    <div class="rv">
+      <p class="chapter-no" style="color:#8f9184">Chapter Four</p>
+      <h2>Rough &amp; <em>real</em></h2>
+      <p class="lede">
+        I have watched poverty snatch opportunities from people who deserved
+        them. I know the pain of lack — not as a headline, as a lived thing.
+        I know what it is to be handed adult responsibilities while you're
+        still a child, and to carry them because there was no one else to.
+      </p>
+      <p class="lede">
+        That's my fuel. Not bitterness — <strong>fuel</strong>. Every challenge
+        I've survived is now on my payroll, working for me. The white suits are
+        real. So is this photo: smoke in my eyes, firewood under the sufuria,
+        dinner on the way. I never want a version of my story that edits this
+        part out, because this part is where the determination comes from.
+      </p>
+      <span class="hand">— stay close to the ground, even when you rise</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CHAPTER FIVE: GOOD TIMES — photos & videos
+     ========================================================== -->
+<section id="goodtimes">
+  <div class="wrap">
+    <p class="chapter-no rv">Chapter Five</p>
+    <h2 class="rv">Good <em>times</em></h2>
+    <p class="lede rv">
+      Campus corridors, sunshine, that walk you do when you know the day is
+      yours. Press play — these ones move.
+    </p>
+    <div class="times-grid">
+      <figure class="snap rv" style="--ar:9/16">
+        <img src="assets/p10.jpeg" alt="Millicent on a campus balcony in a striped top">
+        <figcaption class="cap">campus days, golden hour</figcaption>
+      </figure>
+      <figure class="snap rv" style="--ar:9/16">
+        <video src="assets/v1.mp4" controls playsinline preload="metadata" aria-label="Video: Millicent walking across campus with her backpack"></video>
+        <figcaption class="cap">▶ the walk to class (14 sec)</figcaption>
+      </figure>
+      <figure class="snap rv" style="--ar:9/16">
+        <video src="assets/v4.mp4" controls playsinline preload="metadata" aria-label="Video: Millicent in a white suit walking outside a building"></video>
+        <figcaption class="cap">▶ white suit, big day (35 sec)</figcaption>
+      </figure>
+      <figure class="snap rv" style="--ar:9/16">
+        <img src="assets/p4.jpeg" alt="Millicent working at her laptop, seen from behind">
+        <figcaption class="cap">even good times include deadlines</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CHAPTER SIX: THE MISSION — dreams, in order
+     ========================================================== -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <p class="chapter-no rv" style="color:#9fb298">Chapter Six</p>
+    <h2 class="rv">The <em>mission</em></h2>
+    <p class="lede rv">
+      I don't just have dreams — I have a sequence. Each one builds the next.
+    </p>
+    <ul class="dream-list">
+      <li class="rv">
+        <span class="n">i.</span>
+        <div>
+          <h3>Finish the diploma. Study health &amp; social care next.</h3>
+          <p>Computer science almost done. Then formal training in social and
+          health care — the field my work has already made home. Software
+          engineering stays on the board; we will get there, with time.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="n">ii.</span>
+        <div>
+          <h3>Build a domiciliary care company in Kenya</h3>
+          <p>The dream at the centre of everything: bringing professional home
+          care to elderly and sick people here — the ones for whom staying in
+          hospital is impossible, yet who still need real, dignified care.
+          I'm learning the industry from the inside so I can build it right.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="n">iii.</span>
+        <div>
+          <h3>Then, a children's home</h3>
+          <p>Because I know exactly what it feels like to be a child carrying
+          adult weight. One day I want to build the place that lifts that
+          weight off other children's shoulders.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="n">iv.</span>
+        <div>
+          <h3>See the world</h3>
+          <p>Travel, new experiences, learning from places I've only read about.
+          I haven't had the chance yet. The key word is <em>yet</em>.</p>
+        </div>
+      </li>
+      <li class="rv">
+        <span class="n">v.</span>
+        <div>
+          <h3>Change history. Impact lives.</h3>
+          <p>Big words on purpose. I've seen what lack does to potential —
+          mine is the story that goes the other way, and takes people with it.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==========================================================
+     FOOTER — sign-off
+     ========================================================== -->
+<footer>
+  <div class="wrap rv">
+    <span class="hand">thanks for reading my story — it's still being written</span>
+    <p class="sig">— Millicent</p>
+    <small>Meru-born · Catholic &amp; grateful · Built by hand: HTML, CSS &amp; stubbornness</small>
+  </div>
+</footer>
+
+<script>
+  // Scroll-in reveals
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
